@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🔐 Password Generator</h1>
+
+        <div class="display">
+
+            <input
+                type="text"
+                id="password"
+                placeholder="Your Password"
+                readonly>
+
+            <button id="copyBtn">
+                📋
+            </button>
+
+        </div>
+
+        <div class="length-box">
+
+            <label>
+                Password Length
+            </label>
+
+            <span id="lengthValue">
+                12
+            </span>
+
+        </div>
+
+        <input
+            type="range"
+            id="length"
+            min="8"
+            max="32"
+            value="12">
+
+        <div class="options">
+
+            <label>
+                <input type="checkbox" id="uppercase" checked>
+                Uppercase
+            </label>
+
+            <label>
+                <input type="checkbox" id="lowercase" checked>
+                Lowercase
+            </label>
+
+            <label>
+                <input type="checkbox" id="numbers" checked>
+                Numbers
+            </label>
+
+            <label>
+                <input type="checkbox" id="symbols" checked>
+                Symbols
+            </label>
+
+        </div>
+
+        <button id="generateBtn">
+            Generate Password
+        </button>
+
+        <div class="strength">
+
+            <p>
+                Strength :
+                <span id="strengthText">
+                    Strong
+                </span>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
