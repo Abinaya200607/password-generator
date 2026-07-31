@@ -1,16 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Password Generator</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Secure Password Generator</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+          href="style.css">
+
 </head>
 
 <body>
@@ -19,79 +27,127 @@
 
     <div class="card">
 
-        <h1>🔐 Password Generator</h1>
+        <h1>Password Generator</h1>
 
-        <div class="display">
+        <p class="subtitle">
+            Generate strong and secure passwords instantly.
+        </p>
+
+        <!-- Password Output -->
+
+        <div class="output-box">
 
             <input
-                type="text"
-                id="password"
-                placeholder="Your Password"
-                readonly>
+                   type="text"
+                   id="password"
+                   readonly>
 
             <button id="copyBtn">
-                📋
+                Copy
             </button>
 
         </div>
 
-        <div class="length-box">
+        <!-- Length -->
 
-            <label>
-                Password Length
-            </label>
+        <div class="setting">
 
-            <span id="lengthValue">
-                12
-            </span>
+            <div class="setting-header">
+
+                <label>Password Length</label>
+
+                <span id="lengthValue">12</span>
+
+            </div>
+
+            <input
+                   type="range"
+                   id="length"
+                   min="8"
+                   max="32"
+                   value="12">
 
         </div>
 
-        <input
-            type="range"
-            id="length"
-            min="8"
-            max="32"
-            value="12">
+        <!-- Options -->
 
         <div class="options">
 
             <label>
-                <input type="checkbox" id="uppercase" checked>
-                Uppercase
+
+                <input
+                       type="checkbox"
+                       id="uppercase"
+                       checked>
+
+                Uppercase (A-Z)
+
             </label>
 
             <label>
-                <input type="checkbox" id="lowercase" checked>
-                Lowercase
+
+                <input
+                       type="checkbox"
+                       id="lowercase"
+                       checked>
+
+                Lowercase (a-z)
+
             </label>
 
             <label>
-                <input type="checkbox" id="numbers" checked>
-                Numbers
+
+                <input
+                       type="checkbox"
+                       id="numbers"
+                       checked>
+
+                Numbers (0-9)
+
             </label>
 
             <label>
-                <input type="checkbox" id="symbols" checked>
-                Symbols
+
+                <input
+                       type="checkbox"
+                       id="symbols"
+                       checked>
+
+                Symbols (!@#$)
+
             </label>
 
         </div>
+
+        <!-- Strength -->
+
+        <div class="strength-box">
+
+            <div class="strength-text">
+
+                Strength:
+
+                <span id="strengthText">
+                    Medium
+                </span>
+
+            </div>
+
+            <div class="strength-bar">
+
+                <div id="strengthFill"></div>
+
+            </div>
+
+        </div>
+
+        <!-- Generate -->
 
         <button id="generateBtn">
+
             Generate Password
+
         </button>
-
-        <div class="strength">
-
-            <p>
-                Strength :
-                <span id="strengthText">
-                    Strong
-                </span>
-            </p>
-
-        </div>
 
     </div>
 
@@ -100,4 +156,5 @@
 <script src="script.js"></script>
 
 </body>
+
 </html>

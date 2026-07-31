@@ -1,9 +1,5 @@
-// ===============================
-// ELEMENTS
-// ===============================
-
-const password = document.getElementById("password");
-const length = document.getElementById("length");
+const passwordInput = document.getElementById("password");
+const lengthSlider = document.getElementById("length");
 const lengthValue = document.getElementById("lengthValue");
 
 const uppercase = document.getElementById("uppercase");
@@ -15,114 +11,145 @@ const generateBtn = document.getElementById("generateBtn");
 const copyBtn = document.getElementById("copyBtn");
 
 const strengthText = document.getElementById("strengthText");
+const strengthFill = document.getElementById("strengthFill");
 
-// ===============================
-// CHARACTER SETS
-// ===============================
+const CHARACTERS = {
+    uppercase: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    lowercase: "abcdefghijklmnopqrstuvwxyz",
+    numbers: "0123456789",
+    symbols: "!@#$%^&*()_+-={}[]<>?/|"
+};
 
-const upperChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const lowerChars = "abcdefghijklmnopqrstuvwxyz";
-const numberChars = "0123456789";
-const symbolChars = "!@#$%^&*()_+?><:{}[]";
-
-// ===============================
-// UPDATE LENGTH
-// ===============================
-
-length.addEventListener("input", () => {
-    lengthValue.textContent = length.value;
+// Update length display
+lengthSlider.addEventListener("input", () => {
+    lengthValue.textContent = lengthSlider.value;
+    generatePassword();
 });
 
-// ===============================
-// GENERATE PASSWORD
-// ===============================
-
+// Generate button
 generateBtn.addEventListener("click", generatePassword);
 
-function generatePassword(){
-
-    let chars = "";
-
-    if(uppercase.checked) chars += upperChars;
-    if(lowercase.checked) chars += lowerChars;
-    if(numbers.checked) chars += numberChars;
-    if(symbols.checked) chars += symbolChars;
-
-    if(chars === ""){
-        alert("Select at least one option.");
-        return;
+// Generate on Enter key
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+        generatePassword();
     }
+});
 
-    let result = "";
+// Copy password
+copyBtn.addEventListener("click", async () => {
 
-    for(let i=0; i<length.value; i++){
+    if (!passwordInput.value) return;
 
-        let random = Math.floor(Math.random() * chars.length);
+    try {
+        await navigator.clipboard.writeText(passwordInput.value);
 
-        result += chars[random];
+        copyBtn.textContent = "Copied ✓";
 
+        setTimeout(() => {
+            copyBtn.textContent = "Copy";
+        }, 1500);
+
+    } catch {
+        alert("Failed to copy password.");
     }
-
-    password.value = result;
-
-    checkStrength(result);
-
-}
-
-// ===============================
-// COPY PASSWORD
-// ===============================
-
-copyBtn.addEventListener("click", () => {
-
-    if(password.value === ""){
-        alert("Generate a password first.");
-        return;
-    }
-
-    navigator.clipboard.writeText(password.value);
-
-    copyBtn.innerHTML = "✅";
-
-    setTimeout(() => {
-
-        copyBtn.innerHTML = "📋";
-
-    },1500);
 
 });
 
-// ===============================
-// PASSWORD STRENGTH
-// ===============================
+// Generate Password
+function generatePassword() {
 
-function checkStrength(pass){
+    let characterPool = "";
 
-    if(pass.length <= 8){
+    if (uppercase.checked)
+        characterPool += CHARACTERS.uppercase;
 
-        strengthText.textContent = "Weak";
-        strengthText.style.color = "red";
+    if (lowercase.checked)
+        characterPool += CHARACTERS.lowercase;
 
+    if (numbers.checked)
+        characterPool += CHARACTERS.numbers;
+
+    if (symbols.checked)
+        characterPool += CHARACTERS.symbols;
+
+    if (characterPool === "") {
+
+        alert("Please select at least one option.");
+
+        passwordInput.value = "";
+
+        updateStrength(0);
+
+        return;
     }
 
-    else if(pass.length <= 14){
+    const passwordLength = Number(lengthSlider.value);
 
-        strengthText.textContent = "Medium";
-        strengthText.style.color = "orange";
+    let password = "";
 
+    for (let i = 0; i < passwordLength; i++) {
+
+        const randomIndex = Math.floor(
+            Math.random() * characterPool.length
+        );
+
+        password += characterPool[randomIndex];
     }
 
-    else{
+    passwordInput.value = password;
 
-        strengthText.textContent = "Strong";
-        strengthText.style.color = "lime";
-
-    }
-
+    calculateStrength(password);
 }
 
-// ===============================
-// AUTO GENERATE
-// ===============================
+// Strength Calculation
+function calculateStrength(password) {
 
+    let score = 0;
+
+    if (password.length >= 8) score++;
+    if (password.length >= 12) score++;
+
+    if (/[A-Z]/.test(password)) score++;
+    if (/[a-z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    updateStrength(score);
+}
+
+function updateStrength(score) {
+
+    if (score <= 2) {
+
+        strengthText.textContent = "Weak";
+
+        strengthFill.style.width = "33%";
+
+        strengthFill.style.background = "#ef4444";
+
+    }
+
+    else if (score <= 4) {
+
+        strengthText.textContent = "Medium";
+
+        strengthFill.style.width = "66%";
+
+        strengthFill.style.background = "#f59e0b";
+
+    }
+
+    else {
+
+        strengthText.textContent = "Strong";
+
+        strengthFill.style.width = "100%";
+
+        strengthFill.style.background = "#22c55e";
+
+    }
+}
+
+// Generate first password automatically
 generatePassword();
